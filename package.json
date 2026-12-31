@@ -1,0 +1,16 @@
+{
+  "name": "reservation-hub-api-automation",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test tests/booking-api.spec.ts",
+    "test:report": "playwright show-report playwright-report",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.7.3"
+  }
+}
