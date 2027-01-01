@@ -6,7 +6,7 @@ This suite uses Playwright with TypeScript and a Page Object Model. `pages/Booki
 
 Coverage prioritizes the booking lifecycle and incident risks: health and response contracts, create/read/PUT/PATCH/delete, token authentication, authorization failures, name/date filters, malformed IDs, invalid types and dates, negative/zero prices, and incomplete payloads. Assertions check response bodies and persisted state where useful, not only status codes.
 
-The run uses one worker and no retries because Restful-booker is a shared instance that resets periodically. Each test creates a booking with a unique surname and future dates, then attempts cleanup. Tests do not rely on seeded records or execution order. Cleanup is best effort because a reset can occur during teardown. Retries are disabled so a real API failure is not hidden as a pass.
+The run uses one worker and no retries because Restful-booker is a shared instance that resets periodically. State-changing tests create a booking with a unique surname and future dates, then attempt cleanup. Tests do not rely on seeded records or execution order. Cleanup is best effort because a reset can occur during teardown. Retries are disabled so a real API failure is not hidden as a pass.
 
 ## Observed run
 
@@ -32,10 +32,11 @@ The HTML report is generated at `playwright-report/index.html`. The assignment d
 
 ```text
 pages/BookingApi.ts       Reusable API Page Object
- test-data/booking-data.ts
+test-data/booking-data.ts
  tests/booking-api.spec.ts
  utils/config.ts          Base URL and credentials
  playwright.config.ts
  BUGS.md
  playwright-report/       Generated HTML report
 ```
+
